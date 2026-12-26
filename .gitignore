@@ -1,0 +1,66 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native & Build Artifacts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.apk
+*.aab
+*.ipa
+
+# Metro
+.metro-health-check*
+
+# debug & logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# OS & Editor
+.DS_Store
+*.pem
+.vscode/
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# generated native folders
+/ios
+/android
+
+# AI / Vibecoding & Local Planning Artifacts
+.agents/
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+skills-lock.json
+tasks/
+scratch/
+docs/
+SETUP.md

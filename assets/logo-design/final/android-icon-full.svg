@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"
+     role="img" aria-labelledby="title">
+  <title id="title">Scanin app icon</title>
+  <!-- Full-bleed deep navy tile (#112D4E) with Layered Sheet at ~62% scale centered optically -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#112D4E"/>
+  <g transform="translate(512 512) scale(2.48) translate(-128 -128)">
+    <path fill="#5B8EC9" d="
+      M 49 64
+      H 61
+      V 196
+      A 24 24 0 0 0 85 220
+      H 181
+      A 14 14 0 0 1 167 234
+      H 65
+      A 32 32 0 0 1 33 202
+      V 80
+      A 16 16 0 0 1 49 64 Z"/>
+    <path fill="#F9F7F7" fill-rule="evenodd" d="
+      M 97 22
+      H 165
+      L 223 80
+      V 184
+      A 22 22 0 0 1 201 206
+      H 97
+      A 22 22 0 0 1 75 184
+      V 44
+      A 22 22 0 0 1 97 22 Z
+      M 163 40
+      V 82
+      H 205 Z
+      M 107 132
+      H 191
+      V 156
+      H 107 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"
+     role="img" aria-labelledby="title">
+  <title id="title">Scanin logo</title>
+  <!-- Optically centered Option B (Layered Sheet) on 256x256 (L=33, R=33, T=22, B=22):
+       Back sheet (#3F72AF accent): merged/stacked page cue.
+       Front sheet (#112D4E deep ink): real evenodd cutouts for 45° dog-ear & scan bar. -->
+  <path fill="#3F72AF" d="
+    M 49 64
+    H 61
+    V 196
+    A 24 24 0 0 0 85 220
+    H 181
+    A 14 14 0 0 1 167 234
+    H 65
+    A 32 32 0 0 1 33 202
+    V 80
+    A 16 16 0 0 1 49 64 Z"/>
+  <path fill="#112D4E" fill-rule="evenodd" d="
+    M 97 22
+    H 165
+    L 223 80
+    V 184
+    A 22 22 0 0 1 201 206
+    H 97
+    A 22 22 0 0 1 75 184
+    V 44
+    A 22 22 0 0 1 97 22 Z
+    M 163 40
+    V 82
+    H 205 Z
+    M 107 132
+    H 191
+    V 156
+    H 107 Z"/>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432" width="432" height="432"
+     role="img" aria-labelledby="title">
+  <title id="title">Scanin Android themed monochrome icon</title>
+  <!-- Pure single-colour black inside Android themed icon safe zone -->
+  <g transform="translate(216 216) scale(0.95) translate(-128 -128)">
+    <path fill="#000000" d="
+      M 46 60
+      H 58
+      V 198
+      A 22 22 0 0 0 80 220
+      H 182
+      A 14 14 0 0 1 168 234
+      H 62
+      A 30 30 0 0 1 32 204
+      V 74
+      A 14 14 0 0 1 46 60 Z"/>
+    <path fill="#000000" fill-rule="evenodd" d="
+      M 100 22
+      H 164
+      L 224 82
+      V 182
+      A 22 22 0 0 1 202 204
+      H 100
+      A 22 22 0 0 1 78 182
+      V 44
+      A 22 22 0 0 1 100 22 Z
+      M 162 42
+      V 84
+      H 204 Z
+      M 106 128
+      H 194
+      V 158
+      H 106 Z"/>
+  </g>
+</svg>
