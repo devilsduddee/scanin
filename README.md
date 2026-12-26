@@ -1,134 +1,113 @@
 <div align="center">
   <img src="assets/logo-design/final/scanin-symbol-color.svg" alt="Logo Scanin" width="96" height="96" />
   <h1>Scanin</h1>
-  <p><strong>Aplikasi Android pemindai dokumen &amp; utilitas PDF — 100% offline-first, tanpa iklan, tanpa watermark, tanpa akun.</strong></p>
+  <p>Pemindai dokumen dan utilitas PDF untuk Android yang berjalan lokal di perangkat, bebas iklan dan watermark.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024%2B)-112D4E?style=flat-square" alt="Android 7.0+" />
+    <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-112D4E?style=flat-square" alt="Android 7.0+" />
     <img src="https://img.shields.io/badge/Expo-SDK%2054-3F72AF?style=flat-square" alt="Expo SDK 54" />
     <img src="https://img.shields.io/badge/TypeScript-5.9-3F72AF?style=flat-square" alt="TypeScript 5.9" />
-    <img src="https://img.shields.io/badge/Offline--First-100%25%20Lokal-15803D?style=flat-square" alt="100% Offline" />
+    <img src="https://img.shields.io/badge/Offline-Lokal%20100%25-15803D?style=flat-square" alt="100% Offline" />
   </p>
 </div>
 
----
+Scanin memindai dokumen fisik menjadi file PDF dan merapikan PDF (menggabungkan file dan menghapus halaman) langsung di HP Android. Aplikasi ini tidak memakai login, tidak terhubung ke server, dan tidak menempelkan watermark pada hasil ekspor.
 
-## Tentang Scanin
+## Kenapa aplikasi ini dibuat
 
-**Scanin** adalah aplikasi utilitas Android untuk memindai dokumen fisik menjadi PDF bersih serta merapikan file PDF (**gabung** dan **hapus halaman**) langsung di perangkat — tanpa koneksi internet, tanpa *login*, tanpa iklan layar penuh, dan tanpa *watermark*.
+Sebagian besar aplikasi scanner populer menyisipkan iklan penuh layar, layar promosi langganan, dan watermark pada hasil gratis. Di sisi lain, kebutuhan sederhana seperti menggabungkan dua file PDF atau membuang satu halaman yang salah sering memaksa pengguna membuka situs web lain yang juga beriklan dan meminta file diunggah ke server.
 
-## Kenapa & Untuk Apa Dibuat
+Scanin dibuat sebagai utilitas pribadi untuk menyatukan alur itu dalam satu aplikasi kecil yang berjalan sepenuhnya di perangkat. Proyek ini juga dipakai sebagai latihan membangun aplikasi Android dari awal sampai terpasang di HP fisik menggunakan Expo, React Native, dan EAS Build tanpa memasang Android Studio secara lokal.
 
-Tiga masalah praktis yang memicu pembuatan Scanin:
+## Fitur v1
 
-1. **Iklan, watermark, dan aplikasi terlalu berat.** Banyak aplikasi pemindai populer menyisipkan iklan penuh layar, *upsell* langganan, serta *watermark* pada hasil ekspor gratis saat pengguna hanya butuh memindai cepat.
-2. **Alur pengelolaan PDF terpisah.** Untuk hal sesederhana menggabungkan lampiran PDF atau menghapus satu halaman yang salah, pengguna sering terpaksa berpindah ke situs web eksternal yang juga penuh iklan dan mengharuskan unggah file ke server.
-3. **Utilitas pribadi & proyek belajar *end-to-end*.** Scanin dibuat sebagai alat produktivitas pribadi yang ringan dan menghormati privasi (seluruh proses berjalan lokal di HP), sekaligus proyek belajar pengembangan aplikasi *mobile* Android menggunakan **Expo + React Native + EAS Build** tanpa Android Studio lokal.
+Navigasi bawah hanya berisi dua tab: **Beranda** dan **Riwayat**.
 
-## Fitur Utama (v1)
+- Memindai dokumen lewat Google ML Kit Document Scanner dengan deteksi tepi otomatis, rotasi dasar, serta filter `Original`, `Auto-Enhance`, `Grayscale`, dan `Black & White`.
+- Memeriksa hasil scan dalam grid 2 kolom sebelum mengubahnya menjadi PDF.
+- Menggabungkan dua atau lebih file PDF lokal secara berurutan menjadi berkas baru.
+- Menghapus halaman PDF lewat pratinjau grid 2 kolom. Halaman yang ditandai hapus menampilkan overlay gelap, border merah, ikon tempat sampah, dan label `Hapus`.
+- Mengedit ulang file dari Riwayat atau Preview: mengubah nama file langsung dari judul header, menambah halaman scan untuk dokumen bersumber `Scan`, atau menambah file PDF untuk dokumen bersumber `Gabung` sambil tetap bisa menghapus halaman yang keliru.
+- Membuka pratinjau PDF vertikal di dalam aplikasi lengkap dengan tombol `Edit Lagi`, `Gabung`, `Download`, dan `Share`.
+- Mengekspor PDF melalui menu berbagi Android atau menyimpannya ke folder pilihan pengguna lewat Storage Access Framework (SAF) agar berkas muncul di File Manager.
+- Mencatat riwayat lokal di SQLite (`expo-sqlite`). Jika berkas fisik sudah dihapus di luar aplikasi, entri menampilkan `File tidak ditemukan` dan tombol bagikan dinonaktifkan tanpa membuat aplikasi crash.
 
-Aplikasi sengaja dibuat ramping dengan tepat **2 tab navigasi** (`Beranda` dan `Riwayat`):
+File PDF sumber asli milik pengguna tidak pernah ditimpa atau dihapus. Setiap proses dibatasi maksimal 30 halaman dan 25 MB agar penggunaan memori tetap aman di perangkat Android kelas menengah.
 
-- **Scan Dokumen (Google ML Kit Document Scanner)**
-  - Deteksi tepi otomatis (*auto-crop*), rotasi dasar, dan filter dokumen bersih (*Original*, *Auto-Enhance*, *Grayscale*, *Black & White*).
-  - Ringkasan hasil scan berbentuk grid 2 kolom sebelum dikonversi menjadi PDF.
-- **Gabung PDF**
-  - Satukan 2 atau lebih file PDF lokal secara berurutan menjadi satu berkas baru.
-- **Hapus Halaman PDF**
-  - Pratinjau *thumbnail* halaman dalam grid 2 kolom, ketuk untuk menandai/membatalkan hapus, dengan penanda visual non-warna (*overlay* gelap + ikon tempat sampah + label **Hapus**).
-- **Mode Edit Terpadu dari Riwayat & Preview**
-  - **Ubah nama file** langsung dari judul header (tanpa opsi *Ganti File* yang tidak relevan di mode edit).
-  - **Tambah Scan** (khusus dokumen sumber `Scan`) atau **Tambah PDF** (khusus dokumen sumber `Gabung`) langsung di grid & bar bawah layar Edit, sambil tetap bisa menghapus halaman yang keliru sebelum menyimpan.
-  - Status sumber dokumen (`Scan` / `Gabung`) tetap dipertahankan setelah diedit.
-- **Pratinjau PDF (`pdf-preview`)**
-  - Tampilan vertikal halaman resolusi tinggi langsung di dalam aplikasi, dengan pintasan *Edit Lagi*, *Gabung*, *Download*, dan *Share*.
-- **Ekspor & Simpan ke Folder Pilihan**
-  - Penamaan ulang file yang disanitasi otomatis, **Bagikan PDF** lewat *share sheet* Android, dan **Pilih Folder & Simpan** menggunakan *Storage Access Framework* (SAF) agar file benar-benar muncul di File Manager perangkat.
-- **Riwayat Lokal (`expo-sqlite`)**
-  - Seluruh hasil proses tercatat lokal di perangkat, dengan pengecekan keberadaan file fisik (`"File tidak ditemukan"` bila sudah dihapus di luar aplikasi tanpa menyebabkan *crash*).
-
-### Prinsip & Batas Aman v1
-
-- **Non-destruktif:** File PDF sumber asli milik pengguna tidak pernah ditimpa atau dihapus.
-- **Batas memori aman:** Maksimal **30 halaman** dan **25 MB** per proses agar tetap stabil di perangkat Android kelas menengah.
-- **Tanpa pelacak & backend:** Tidak ada SDK analitik, iklan, autentikasi, atau unggahan dokumen ke *cloud*.
-
-## Tech Stack
+## Tech stack
 
 | Lapisan | Teknologi |
 | --- | --- |
-| **Framework & Routing** | Expo SDK 54 (`expo ~54.0.36`), React Native `0.81.5`, React `19.1.0`, `expo-router ~6.0.24`, TypeScript `~5.9.2` |
-| **Build & Dev Client** | `expo-dev-client ~6.0.21` + **EAS Build** (cloud APK, tanpa Android Studio lokal) |
-| **Styling & UI** | NativeWind v4 (`nativewind ^4.2.7`, `tailwindcss 3.4.17`), `gluestack-ui v3` (`@gluestack-ui/core`), `@expo/vector-icons` (`Ionicons`), font **Inter** (`@expo-google-fonts/inter`), `react-native-svg` |
-| **Animasi** | `react-native-reanimated ~4.1.0` (mendukung *reduce motion*) |
-| **Pemindai Dokumen** | `react-native-document-scanner-plugin ^2.0.4` (Google ML Kit Document Scanner) |
-| **PDF Engine & Thumbnail** | `pdf-lib ^1.17.1` (pure JS, offline, MIT) & `react-native-pdf-thumbnail ^2.0.0` |
-| **File System & Ekspor** | `expo-file-system ~19.0.24` (API modern `File` / `Directory` / `Paths` + SAF folder picker), `expo-document-picker ~14.0.8`, `expo-sharing ~14.0.8` |
-| **Database Lokal** | `expo-sqlite ~16.0.10` (`scanin.db`, tabel `history_items` — skema di [`db/schema.sql`](db/schema.sql)) |
+| Framework dan navigasi | Expo SDK 54 (`expo ~54.0.36`), React Native `0.81.5`, React `19.1.0`, `expo-router ~6.0.24`, TypeScript `~5.9.2` |
+| Build | `expo-dev-client ~6.0.21` dan EAS Build (APK di cloud, tanpa Android Studio lokal) |
+| Styling dan UI | NativeWind v4 (`nativewind ^4.2.7`, `tailwindcss 3.4.17`), `gluestack-ui v3` (`@gluestack-ui/core`), `@expo/vector-icons` (`Ionicons`), font Inter (`@expo-google-fonts/inter`), `react-native-svg` |
+| Animasi | `react-native-reanimated ~4.1.0` (menghormati pengaturan reduce motion) |
+| Pemindai dokumen | `react-native-document-scanner-plugin ^2.0.4` (Google ML Kit Document Scanner) |
+| PDF dan thumbnail | `pdf-lib ^1.17.1` dan `react-native-pdf-thumbnail ^2.0.0` |
+| File system dan ekspor | `expo-file-system ~19.0.24` (API `File`, `Directory`, `Paths`, dan folder picker SAF), `expo-document-picker ~14.0.8`, `expo-sharing ~14.0.8` |
+| Database lokal | `expo-sqlite ~16.0.10` (`scanin.db`, skema tabel `history_items` di [`db/schema.sql`](db/schema.sql)) |
 
-## Struktur Proyek
+## Struktur proyek
 
 ```text
 scanin/
-├── app/                      # Layar & navigasi (expo-router)
+├── app/                      # Layar dan navigasi (expo-router)
 │   ├── (tabs)/
-│   │   ├── _layout.tsx       # Navigasi bawah 2 tab: Beranda & Riwayat
+│   │   ├── _layout.tsx       # Navigasi bawah 2 tab: Beranda dan Riwayat
 │   │   ├── index.tsx         # Beranda
-│   │   └── history.tsx       # Daftar riwayat & aksi cepat
+│   │   └── history.tsx       # Daftar riwayat dan aksi cepat
 │   ├── _layout.tsx           # Root layout, font Inter, ErrorBoundary, LaunchOverlay
-│   ├── scan-summary.tsx      # Ringkasan & hapus halaman hasil scan
-│   ├── merge-pdf.tsx         # Antrean & penggabungan PDF
-│   ├── delete-pages.tsx      # Editor halaman (hapus, rename, tambah scan/PDF)
+│   ├── scan-summary.tsx      # Ringkasan dan hapus halaman hasil scan
+│   ├── merge-pdf.tsx         # Antrean dan penggabungan PDF
+│   ├── delete-pages.tsx      # Editor halaman (hapus, ubah nama, tambah scan/PDF)
 │   ├── pdf-preview.tsx       # Pratinjau PDF vertikal resolusi tinggi
-│   └── export.tsx            # Ubah nama, bagikan, & simpan ke folder pilihan
-├── components/               # Komponen UI custom & gluestack-ui
+│   └── export.tsx            # Ubah nama, bagikan, dan simpan ke folder pilihan
+├── components/               # Komponen UI custom dan gluestack-ui
 │   └── ui/                   # Komponen gluestack-ui (button, actionsheet, dialog, dll.)
-├── services/                 # Logika native/JS terpisah (+ shim *.web.ts untuk preview browser)
+├── services/                 # Logika file, PDF, scanner, dan SQLite (+ shim *.web.ts)
 │   ├── scannerService.ts
 │   ├── pdfService.ts
 │   ├── pdfThumbnailService.ts
 │   ├── fileService.ts
 │   └── historyService.ts
 ├── lib/                      # Konstanta, mapping error, sanitasi nama file, safe bottom layout
-├── types/                    # Definisi interface TypeScript
+├── types/                    # Interface TypeScript
 ├── db/
 │   └── schema.sql            # Skema SQLite history_items
 └── assets/
     ├── images/               # Ikon launcher, adaptive icon, splash screen, favicon
-    └── logo-design/final/    # Master SVG & panduan brand logo Scanin
+    └── logo-design/final/    # Master SVG dan panduan logo Scanin
 ```
 
-## Menjalankan Secara Lokal
+## Menjalankan proyek
 
-> **Catatan:** Modul native (`react-native-document-scanner-plugin` dan `react-native-pdf-thumbnail`) **tidak berjalan** di Expo Go standar. Gunakan **EAS Development Build** (`expo-dev-client`) untuk pengujian penuh di HP Android fisik.
+Modul native (`react-native-document-scanner-plugin` dan `react-native-pdf-thumbnail`) tidak berjalan di Expo Go standar. Pengujian penuh di HP Android fisik memakai EAS Development Build (`expo-dev-client`).
 
-### 1. Instal dependensi
+Pasang dependensi terlebih dahulu:
 
 ```bash
 npm install
 ```
 
-### 2. Build Development Client Android (sekali di cloud)
+Build development client Android di cloud (cukup sekali, atau saat ada perubahan modul native):
 
 ```bash
 npx eas-cli build --platform android --profile development
 ```
 
-Instal APK hasilnya di HP Android (API 24+ dengan Google Play Services aktif).
-
-### 3. Jalankan Metro Bundler
+Pasang APK hasilnya di HP Android API 24+ dengan Google Play Services aktif, lalu jalankan Metro Bundler:
 
 ```bash
 npx expo start --dev-client -c
 ```
 
-Scan QR yang muncul dari aplikasi **Scanin (dev client)** di HP. Untuk *preview* tata letak cepat di browser (tanpa kamera ML Kit & SQLite native):
+Scan QR yang muncul lewat aplikasi Scanin (dev client) di HP. Untuk mengecek tata letak cepat di browser tanpa kamera ML Kit dan SQLite native, jalankan:
 
 ```bash
 npx expo start --web -c
 ```
 
-### 4. Pemeriksaan Kode & Build APK Rilis Internal
+Pemeriksaan tipe, lint, dan build APK rilis internal:
 
 ```bash
 npx tsc --noEmit
@@ -136,24 +115,24 @@ npx expo lint
 npx eas-cli build --platform android --profile preview
 ```
 
-## Palet Warna
+## Palet warna
 
-Scanin dikunci ke satu palet terang bernuansa kertas hangat agar konsisten di semua perangkat:
+Scanin memakai satu palet terang bernuansa kertas hangat tanpa sakelar tema manual.
 
 | Token | Hex | Kegunaan |
 | --- | --- | --- |
 | Background | `#F9F7F7` | Latar utama layar |
-| Card | `#FFFFFF` | Permukaan kartu, header, & modal |
-| Muted | `#DBE2EF` | Chip, info bar, & latar ikon |
+| Card | `#FFFFFF` | Kartu, header, dan modal |
+| Muted | `#DBE2EF` | Chip, info bar, dan latar ikon |
 | Border | `#C7D2E4` | Garis pemisah tipis |
-| Primary / Text | `#112D4E` | Teks utama, kartu hero, & splash screen |
-| Secondary Text | `#4A6282` | Teks pendukung & metadata |
-| Accent / CTA | `#3F72AF` | Tombol aksi utama & tab aktif |
+| Primary / Text | `#112D4E` | Teks utama, kartu hero, dan splash screen |
+| Secondary Text | `#4A6282` | Teks pendukung dan metadata |
+| Accent / CTA | `#3F72AF` | Tombol aksi utama dan tab aktif |
 
 ## Dokumentasi
 
-- [`docs/04-prd.md`](docs/04-prd.md) — Kebutuhan produk & kriteria penerimaan (FR-01 s.d. FR-09)
-- [`docs/05-design.md`](docs/05-design.md) — Sistem desain & aksesibilitas
-- [`docs/06-spec.md`](docs/06-spec.md) — Spesifikasi teknis & kontrak modul
-- [`assets/logo-design/BRAND-GUIDELINES.md`](assets/logo-design/BRAND-GUIDELINES.md) — Panduan penggunaan logo Scanin
-- [`SETUP.md`](SETUP.md) — Catatan setup awal proyek
+- [`docs/04-prd.md`](docs/04-prd.md): kebutuhan produk dan kriteria penerimaan (FR-01 s.d. FR-09)
+- [`docs/05-design.md`](docs/05-design.md): sistem desain dan aksesibilitas
+- [`docs/06-spec.md`](docs/06-spec.md): spesifikasi teknis dan kontrak modul
+- [`assets/logo-design/BRAND-GUIDELINES.md`](assets/logo-design/BRAND-GUIDELINES.md): panduan penggunaan logo Scanin
+- [`SETUP.md`](SETUP.md): catatan setup awal proyek
